@@ -284,8 +284,8 @@
                 <h3>月夜拾星・墨影行</h3>
                 <p>在星光與墨雨之間穿梭，挑戰你的最高連擊與文豪稱號！</p>
                 <div class="overlay-quick-keys">
-                  <span>滑鼠 / 觸控拖曳 或 ← → 移動</span>
-                  <span>點擊畫面 或 Space 發動月光衝刺</span>
+                  <span>電腦：滑鼠 / ← → 移動・點擊或 Space 衝刺</span>
+                  <span>手機：手指滑動畫面或按下方 ◀ ▶ 移動・按 ⚡ 衝刺</span>
                 </div>
                 <button id="start-game-btn" class="primary-btn large" type="button">
                   開始航行 ▶
@@ -324,6 +324,25 @@
               </div>
             </div>
           </div>
+
+          <!-- Dedicated Mobile / Touch Control Pad -->
+          <div class="touch-controls" id="touch-controls" aria-label="觸控操作按鈕">
+            <div class="touch-dpad" id="touch-dpad">
+              <button id="touch-left-btn" class="touch-btn dir-btn" type="button" aria-label="向左移動">
+                <span class="touch-btn-icon">◀</span>
+                <span class="touch-btn-label">左移</span>
+              </button>
+              <button id="touch-right-btn" class="touch-btn dir-btn" type="button" aria-label="向右移動">
+                <span class="touch-btn-icon">▶</span>
+                <span class="touch-btn-label">右移</span>
+              </button>
+            </div>
+            <button id="touch-dash-btn" class="touch-btn dash-btn ready" type="button" aria-label="發動月光衝刺">
+              <span class="touch-btn-icon">⚡</span>
+              <span class="touch-btn-label" id="touch-dash-label">月光衝刺</span>
+            </button>
+          </div>
+          <p class="touch-tip">手機操作提示：可直接用手指在畫面任何處左右滑動（不擋船身），或使用下方按鍵雙手操控！</p>
         </div>
 
         <!-- How-To-Play & Legend Sidebar -->
@@ -332,12 +351,12 @@
             <h3>操作方式</h3>
             <ul class="control-list">
               <li>
-                <span class="key-badge">← → / A D</span>
-                <span>或<strong>滑鼠移動 / 手指拖曳</strong>左右駕馭月光紙船</span>
+                <span class="key-badge">手機觸控</span>
+                <span>在畫面上<strong>左右滑動拖曳</strong>（相對移動，手指不會擋到紙船），或長按下方 <strong>◀ / ▶</strong> 方向鍵並搭配右側 <strong>⚡ 月光衝刺</strong> 雙手遊玩</span>
               </li>
               <li>
-                <span class="key-badge">Space / 點擊</span>
-                <span>發動<strong>月光衝刺</strong>：0.5 秒無敵加速，並可<strong>直接震碎墨滴反擊加分</strong>！（冷卻 3 秒）</span>
+                <span class="key-badge">電腦操作</span>
+                <span>滑鼠移動或 <strong>← → / A D</strong> 控制紙船；點擊畫面或按 <strong>Space</strong> 發動<strong>月光衝刺</strong>（0.5 秒無敵並可震碎墨滴反擊加分！）</span>
               </li>
               <li>
                 <span class="key-badge">P</span>

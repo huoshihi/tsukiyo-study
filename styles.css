@@ -828,6 +828,8 @@ body {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  min-width: 0;
+  width: 100%;
 }
 
 .game-hud {
@@ -904,6 +906,100 @@ body {
   width: 100%;
   height: 100%;
   cursor: crosshair;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Mobile / Touch Control Pad */
+.touch-controls {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 12px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.touch-dpad {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  touch-action: none;
+}
+
+.touch-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 58px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface-strong);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.96rem;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.touch-btn-icon {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.touch-btn.dir-btn:active,
+.touch-btn.dir-btn.pressed {
+  transform: scale(0.96);
+  background: var(--gold-soft);
+  border-color: var(--gold);
+  color: var(--gold);
+  box-shadow: 0 0 18px rgba(232, 200, 136, 0.28);
+}
+
+.touch-btn.dash-btn {
+  border-color: rgba(125, 211, 252, 0.48);
+  background: linear-gradient(135deg, rgba(125, 211, 252, 0.2), rgba(232, 200, 136, 0.14));
+  color: var(--teal);
+}
+
+.touch-btn.dash-btn.ready {
+  box-shadow: 0 6px 20px rgba(125, 211, 252, 0.2);
+}
+
+.touch-btn.dash-btn:active,
+.touch-btn.dash-btn.pressed {
+  transform: scale(0.96);
+  background: rgba(125, 211, 252, 0.32);
+}
+
+.touch-btn.dash-btn.cooling {
+  opacity: 0.58;
+  border-color: var(--border);
+  box-shadow: none;
+}
+
+.touch-tip {
+  margin: -2px 2px 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) {
+  .touch-tip {
+    display: none;
+  }
 }
 
 .game-overlay {
@@ -1194,16 +1290,36 @@ body {
 }
 
 @media (max-width: 720px) {
+  .container {
+    width: calc(100% - 20px);
+  }
+
   .main-nav {
     display: none;
   }
 
   .card {
-    padding: 18px;
+    padding: 15px;
+    min-width: 0;
+  }
+
+  .game-panel {
+    padding: 14px;
+    gap: 12px;
   }
 
   .game-hud {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .hud-item {
+    padding: 6px 8px;
+    min-width: 0;
+  }
+
+  .hud-value {
+    font-size: 0.92rem;
   }
 
   .dash-hud {
@@ -1212,6 +1328,7 @@ body {
 
   .game-guide-col {
     grid-template-columns: 1fr;
+    min-width: 0;
   }
 
   .form-row.two-col {
@@ -1219,6 +1336,72 @@ body {
   }
 
   .canvas-wrapper {
-    aspect-ratio: 4 / 3;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+  }
+
+  .game-overlay {
+    padding: 10px;
+  }
+
+  .overlay-card {
+    padding: 14px 12px;
+    gap: 6px;
+    max-height: 100%;
+    overflow-y: auto;
+  }
+
+  .overlay-emblem {
+    display: none;
+  }
+
+  .overlay-card h3 {
+    font-size: 1.15rem;
+  }
+
+  .overlay-card p {
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+
+  .overlay-quick-keys {
+    font-size: 0.74rem;
+    padding: 6px 9px;
+    margin: 2px 0 4px;
+    gap: 4px;
+  }
+
+  .final-stats > div {
+    padding: 7px 6px;
+  }
+
+  .final-stats strong {
+    font-size: 1.05rem;
+  }
+
+  .rank-badge {
+    font-size: 1.35rem;
+  }
+
+  .primary-btn.large {
+    padding: 10px 22px;
+    font-size: 0.92rem;
+  }
+
+  .touch-controls {
+    grid-template-columns: 1.25fr 1fr;
+    gap: 8px;
+  }
+
+  .touch-dpad {
+    gap: 8px;
+  }
+
+  .touch-btn {
+    min-height: 58px;
+    padding: 10px 8px;
+    gap: 5px;
+    font-size: 0.9rem;
+    white-space: nowrap;
   }
 }
