@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="midnight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>月夜拾句・星聲書齋｜日系文學名言 × 每日日音 × 月夜小遊戲</title>
+  <meta name="description" content="收藏太宰治、夏目漱石、川端康成、湊佳苗的經典名言，隨機播放 Yorushika、Atarayo、YOASOBI、ZUTOMAYO、Rokudenashi、Sayuri 每日音樂，並暢玩原創月夜小遊戲《月夜拾星・墨影行》。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Starfield Background -->
+  <canvas id="bg-stars" aria-hidden="true"></canvas>
+  <div class="moon-glow" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="月夜拾句・星聲書齋">
+        <span class="brand-seal" aria-hidden="true">月</span>
+        <div class="brand-text">
+          <span class="brand-title">月夜拾句・星聲書齋</span>
+          <span class="brand-sub" id="today-label">載入日期中...</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="主要導覽">
+        <a href="#quotes-section" class="nav-pill">名言佳句</a>
+        <a href="#music-section" class="nav-pill">每日音樂</a>
+        <a href="#game-section" class="nav-pill">月夜小遊戲</a>
+      </nav>
+
+      <button id="theme-toggle" class="icon-btn" type="button" title="切換深夜藍月 / 和紙暮墨主題" aria-label="切換主題">
+        <span class="theme-icon" id="theme-icon">☾</span>
+        <span class="theme-text" id="theme-text">深夜藍月</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="container main-content">
+    <!-- Hero Intro Strip -->
+    <section class="hero-strip">
+      <div class="hero-copy">
+        <p class="eyebrow">JAPANESE LITERATURE × NIGHT SOUNDTRACK × ARCADE</p>
+        <h1>在深夜的微光裡，拾起一句墨香、一首旋律，與一場星夜漫遊。</h1>
+      </div>
+      <div class="hero-stats">
+        <div class="mini-stat">
+          <span class="mini-stat-num" id="stat-quotes">40</span>
+          <span class="mini-stat-label">文豪語錄</span>
+        </div>
+        <div class="mini-stat">
+          <span class="mini-stat-num" id="stat-songs">28</span>
+          <span class="mini-stat-label">精選日音</span>
+        </div>
+        <div class="mini-stat">
+          <span class="mini-stat-num" id="stat-highscore">0</span>
+          <span class="mini-stat-label">遊戲最高分</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top Two-Column Grid: Quotes + Music -->
+    <div class="top-grid">
+      <!-- Section 1: Literary Quotes -->
+      <section id="quotes-section" class="card quote-panel" aria-labelledby="quotes-heading">
+        <div class="card-header">
+          <div>
+            <p class="section-tag">LITERARY QUOTES</p>
+            <h2 id="quotes-heading">名言佳句</h2>
+          </div>
+          <div class="card-header-actions">
+            <button id="writing-mode-btn" class="ghost-btn small" type="button" title="切換橫書或直書排版">
+              直書
+            </button>
+            <button id="favorites-toggle-btn" class="ghost-btn small" type="button" title="檢視收藏名言">
+              收藏 (<span id="fav-count">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <!-- Author Filter Chips -->
+        <div class="filter-bar" id="author-filters" role="group" aria-label="作家篩選">
+          <button class="chip active" data-author="all" type="button">全部作家</button>
+          <button class="chip" data-author="dazai" type="button">太宰治</button>
+          <button class="chip" data-author="soseki" type="button">夏目漱石</button>
+          <button class="chip" data-author="kawabata" type="button">川端康成</button>
+          <button class="chip" data-author="minato" type="button">湊佳苗</button>
+        </div>
+
+        <!-- Quote Display Stage -->
+        <div class="quote-stage" id="quote-stage">
+          <div class="quote-mark-bg" aria-hidden="true">「</div>
+          <div class="quote-content" id="quote-content">
+            <blockquote class="quote-text" id="quote-text">載入中...</blockquote>
+            <div class="quote-meta">
+              <span class="author-seal" id="author-seal">太宰</span>
+              <div class="author-info">
+                <strong id="quote-author">太宰治</strong>
+                <span id="quote-work">《人間失格》</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quote Action Controls -->
+        <div class="panel-footer">
+          <div class="secondary-actions">
+            <button id="copy-quote-btn" class="ghost-btn" type="button">
+              複製佳句
+            </button>
+            <button id="fav-quote-btn" class="ghost-btn" type="button" aria-pressed="false">
+              ♡ 收藏
+            </button>
+          </div>
+          <button id="next-quote-btn" class="primary-btn" type="button">
+            <span>換一句</span>
+            <span class="btn-arrow" aria-hidden="true">↻</span>
+          </button>
+        </div>
+
+        <!-- Collapsible Favorites Drawer -->
+        <div id="favorites-drawer" class="drawer hidden" aria-label="我的收藏名言">
+          <div class="drawer-head">
+            <h3>我的收藏語錄</h3>
+            <button id="close-favorites-btn" class="ghost-btn small" type="button">收合</button>
+          </div>
+          <ul id="favorites-list" class="favorites-list"></ul>
+        </div>
+      </section>
+
+      <!-- Section 2: Daily Music Recommendation -->
+      <section id="music-section" class="card music-panel" aria-labelledby="music-heading">
+        <div class="card-header">
+          <div>
+            <p class="section-tag">DAILY SOUNDTRACK</p>
+            <h2 id="music-heading">每日音樂推薦</h2>
+          </div>
+          <div class="card-header-actions">
+            <span class="daily-badge" id="daily-music-badge">今日推薦</span>
+            <button id="playlist-toggle-btn" class="ghost-btn small" type="button">
+              歌單 (<span id="playlist-count">28</span>)
+            </button>
+          </div>
+        </div>
+
+        <!-- Artist Filter Chips -->
+        <div class="filter-bar" id="artist-filters" role="group" aria-label="歌手篩選">
+          <button class="chip active" data-artist="all" type="button">全部歌手</button>
+          <button class="chip" data-artist="Yorushika" type="button">Yorushika</button>
+          <button class="chip" data-artist="Atarayo" type="button">Atarayo</button>
+          <button class="chip" data-artist="YOASOBI" type="button">YOASOBI</button>
+          <button class="chip" data-artist="ZUTOMAYO" type="button">ZUTOMAYO</button>
+          <button class="chip" data-artist="Rokudenashi" type="button">Rokudenashi</button>
+          <button class="chip" data-artist="Sayuri" type="button">Sayuri</button>
+        </div>
+
+        <!-- Embedded YouTube Player -->
+        <div class="player-frame-wrap">
+          <iframe
+            id="yt-player"
+            title="YouTube 每日音樂播放器"
+            src=""
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <!-- Song Metadata Bar -->
+        <div class="song-info-bar">
+          <div class="song-titles">
+            <div class="song-title-row">
+              <span class="artist-pill" id="song-artist">Yorushika</span>
+              <span class="mood-tag" id="song-mood">深夜微風</span>
+            </div>
+            <h3 id="song-title">載入歌曲中...</h3>
+            <p class="song-subtitle" id="song-subtitle"></p>
+          </div>
+          <a id="open-yt-link" class="ghost-btn small" href="#" target="_blank" rel="noopener noreferrer">
+            YouTube ↗
+          </a>
+        </div>
+
+        <!-- Music Actions -->
+        <div class="panel-footer">
+          <div class="secondary-actions">
+            <button id="add-song-toggle-btn" class="ghost-btn" type="button">
+              ＋ 新增歌曲
+            </button>
+          </div>
+          <button id="next-song-btn" class="primary-btn accent-teal" type="button">
+            <span>換一首</span>
+            <span class="btn-arrow" aria-hidden="true">⏭</span>
+          </button>
+        </div>
+
+        <!-- Optional Add Custom Song Form -->
+        <form id="add-song-form" class="add-song-form hidden">
+          <div class="form-row">
+            <input type="text" id="custom-song-url" placeholder="貼上 YouTube 網址或影片 ID (例: https://youtu.be/...)" required />
+          </div>
+          <div class="form-row two-col">
+            <input type="text" id="custom-song-title" placeholder="歌曲名稱" required />
+            <input type="text" id="custom-song-artist" placeholder="歌手名稱 (例: Yorushika)" required />
+          </div>
+          <div class="form-actions">
+            <button type="button" id="cancel-add-song" class="ghost-btn small">取消</button>
+            <button type="submit" class="primary-btn small">加入隨機池</button>
+          </div>
+        </form>
+
+        <!-- Expandable Playlist Drawer -->
+        <div id="playlist-drawer" class="drawer hidden" aria-label="完整音樂清單">
+          <div class="drawer-head">
+            <h3>精選隨機歌單</h3>
+            <button id="close-playlist-btn" class="ghost-btn small" type="button">收合</button>
+          </div>
+          <ul id="playlist-list" class="playlist-list"></ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- Section 3: Original Interactive Mini-Game -->
+    <section id="game-section" class="card game-panel" aria-labelledby="game-heading">
+      <div class="card-header game-header">
+        <div>
+          <p class="section-tag">ORIGINAL MINI-GAME</p>
+          <h2 id="game-heading">《月夜拾星・墨影行》</h2>
+          <p class="game-tagline">駕馭月光紙船航行於星河之上：接住飄落的金螢星光、閃避墨滴雨，搭配音樂享受節奏漫遊！</p>
+        </div>
+        <div class="game-top-controls">
+          <button id="game-sfx-btn" class="ghost-btn small" type="button" aria-pressed="true">
+            🔔 遊戲音效：開
+          </button>
+          <button id="game-pause-btn" class="ghost-btn small" type="button" disabled>
+            暫停
+          </button>
+          <button id="game-restart-btn" class="ghost-btn small" type="button">
+            重新開始
+          </button>
+        </div>
+      </div>
+
+      <div class="game-layout">
+        <!-- Live Game Canvas Column -->
+        <div class="game-stage-col">
+          <!-- HUD Strip -->
+          <div class="game-hud" aria-live="polite">
+            <div class="hud-item">
+              <span class="hud-label">分數</span>
+              <span class="hud-value mono" id="hud-score">0</span>
+            </div>
+            <div class="hud-item">
+              <span class="hud-label">連擊</span>
+              <span class="hud-value mono combo-text" id="hud-combo">x1</span>
+            </div>
+            <div class="hud-item">
+              <span class="hud-label">生命</span>
+              <span class="hud-value hearts" id="hud-lives">♥ ♥ ♥</span>
+            </div>
+            <div class="hud-item dash-hud">
+              <span class="hud-label">月光衝刺</span>
+              <div class="dash-bar-track">
+                <div class="dash-bar-fill" id="hud-dash-fill"></div>
+              </div>
+            </div>
+            <div class="hud-item">
+              <span class="hud-label">最高分</span>
+              <span class="hud-value mono" id="hud-best">0</span>
+            </div>
+          </div>
+
+          <!-- Canvas Container -->
+          <div class="canvas-wrapper" id="canvas-wrapper">
+            <canvas id="game-canvas" width="840" height="460" aria-label="月夜拾星・墨影行 遊戲畫面"></canvas>
+
+            <!-- Start / Pause / Game Over Overlay -->
+            <div id="game-overlay" class="game-overlay">
+              <div class="overlay-card" id="overlay-start">
+                <div class="overlay-emblem">☾</div>
+                <h3>月夜拾星・墨影行</h3>
+                <p>在星光與墨雨之間穿梭，挑戰你的最高連擊與文豪稱號！</p>
+                <div class="overlay-quick-keys">
+                  <span>滑鼠 / 觸控拖曳 或 ← → 移動</span>
+                  <span>點擊畫面 或 Space 發動月光衝刺</span>
+                </div>
+                <button id="start-game-btn" class="primary-btn large" type="button">
+                  開始航行 ▶
+                </button>
+              </div>
+
+              <div class="overlay-card hidden" id="overlay-pause">
+                <h3>航行暫停</h3>
+                <p>深呼吸，聽完這段副歌再出發。</p>
+                <button id="resume-game-btn" class="primary-btn large" type="button">
+                  繼續航行 ▶
+                </button>
+              </div>
+
+              <div class="overlay-card hidden" id="overlay-gameover">
+                <p class="gameover-tag">本局結算</p>
+                <div class="rank-badge" id="final-rank">夏目之月</div>
+                <div class="final-stats">
+                  <div>
+                    <span>本次得分</span>
+                    <strong class="mono" id="final-score">0</strong>
+                  </div>
+                  <div>
+                    <span>最高連擊</span>
+                    <strong class="mono" id="final-combo">0</strong>
+                  </div>
+                  <div>
+                    <span>歷史紀錄</span>
+                    <strong class="mono" id="final-best">0</strong>
+                  </div>
+                </div>
+                <p class="gameover-note" id="final-comment"></p>
+                <button id="play-again-btn" class="primary-btn large" type="button">
+                  再玩一局 ↻
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- How-To-Play & Legend Sidebar -->
+        <aside class="game-guide-col" aria-label="遊戲操作說明">
+          <div class="guide-box">
+            <h3>操作方式</h3>
+            <ul class="control-list">
+              <li>
+                <span class="key-badge">← → / A D</span>
+                <span>或<strong>滑鼠移動 / 手指拖曳</strong>左右駕馭月光紙船</span>
+              </li>
+              <li>
+                <span class="key-badge">Space / 點擊</span>
+                <span>發動<strong>月光衝刺</strong>：0.5 秒無敵加速，並可<strong>直接震碎墨滴反擊加分</strong>！（冷卻 3 秒）</span>
+              </li>
+              <li>
+                <span class="key-badge">P</span>
+                <span>隨時暫停 / 繼續遊戲</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="guide-box">
+            <h3>星夜圖鑑</h3>
+            <ul class="legend-list">
+              <li>
+                <span class="legend-dot star">✦</span>
+                <div>
+                  <strong>金螢星光</strong>
+                  <p>接住 +10 分並累進連擊倍率（最高 x5）</p>
+                </div>
+              </li>
+              <li>
+                <span class="legend-dot sakura">❀</span>
+                <div>
+                  <strong>櫻花願星（稀有）</strong>
+                  <p>高分流星，接住 +30 分並大幅加分</p>
+                </div>
+              </li>
+              <li>
+                <span class="legend-dot moon">☾</span>
+                <div>
+                  <strong>滿月玉露（加護）</strong>
+                  <p>5 秒內自動磁吸周圍星光＋雙倍得分！</p>
+                </div>
+              </li>
+              <li>
+                <span class="legend-dot ink">●</span>
+                <div>
+                  <strong>墨滴雨（危險）</strong>
+                  <p>撞到扣 1 顆心；衝刺無敵中撞擊可震碎獲得 +25 分！</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>月夜拾句・星聲書齋 — 以日系文學、深夜旋律與星夜小遊戲陪伴你的每一天。</p>
+      <p class="footer-note">所有音樂皆透過官方 YouTube 播放器合法嵌入播放。</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
