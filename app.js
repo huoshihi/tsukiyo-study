@@ -167,7 +167,7 @@
     }
 
     function renderFavoritesList() {
-      favList.innerHTML = "";
+      favList.replaceChildren();
       if (favorites.length === 0) {
         const li = document.createElement("li");
         li.className = "empty-note";
@@ -184,7 +184,12 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "playlist-item-btn";
-        btn.innerHTML = `<span><strong>${q.author}</strong>：${q.text.slice(0, 32)}${q.text.length > 32 ? "…" : ""}</span>`;
+        const wrap = document.createElement("span");
+        const strong = document.createElement("strong");
+        strong.textContent = q.author;
+        wrap.appendChild(strong);
+        wrap.appendChild(document.createTextNode(`：${q.text.slice(0, 32)}${q.text.length > 32 ? "…" : ""}`));
+        btn.appendChild(wrap);
         btn.addEventListener("click", () => {
           renderQuote(q, true);
           favDrawer.classList.add("hidden");
@@ -317,7 +322,15 @@
     const addSongForm = document.getElementById("add-song-form");
     const cancelAddSongBtn = document.getElementById("cancel-add-song");
 
-    let customSongs = JSON.parse(localStorage.getItem(STORAGE_KEYS.customSongs) || "[]");
+    let customSongs = [];
+    try {
+      const parsed = JSON.parse(localStorage.getItem(STORAGE_KEYS.customSongs) || "[]");
+      if (Array.isArray(parsed)) {
+        customSongs = parsed.filter((s) => s && typeof s.id === "string" && /^[a-zA-Z0-9_-]{11}$/.test(s.id));
+      }
+    } catch {
+      customSongs = [];
+    }
     let allSongs = [...builtInSongs, ...customSongs];
     let activeArtist = "all";
     let currentSong = null;
@@ -334,7 +347,7 @@
     }
 
     function loadSong(song, autoplay = false, isDaily = false) {
-      if (!song) return;
+      if (!song || !/^[a-zA-Z0-9_-]{11}$/.test(song.id)) return;
       currentSong = song;
 
       const params = new URLSearchParams({
@@ -342,7 +355,7 @@
         modestbranding: "1",
         autoplay: autoplay ? "1" : "0"
       });
-      ytPlayer.src = `https://www.youtube.com/embed/${song.id}?${params.toString()}`;
+      ytPlayer.src = `https://www.youtube-nocookie.com/embed/${song.id}?${params.toString()}`;
 
       songArtist.textContent = song.artist;
       songMood.textContent = song.mood || "精選推薦";
@@ -355,7 +368,7 @@
     }
 
     function renderPlaylist() {
-      playlistList.innerHTML = "";
+      playlistList.replaceChildren();
       const list = getFilteredSongs();
       list.forEach((song) => {
         const li = document.createElement("li");
@@ -364,7 +377,13 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "playlist-item-btn";
-        btn.innerHTML = `<span class="artist-pill">${song.artist}</span><span>${song.title}</span>`;
+        const artistSpan = document.createElement("span");
+        artistSpan.className = "artist-pill";
+        artistSpan.textContent = song.artist;
+        const titleSpan = document.createElement("span");
+        titleSpan.textContent = song.title;
+        btn.appendChild(artistSpan);
+        btn.appendChild(titleSpan);
         btn.addEventListener("click", () => {
           loadSong(song, true, false);
           showToast(`正在播放：${song.artist} — ${song.title}`);
